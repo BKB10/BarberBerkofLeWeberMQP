@@ -36,6 +36,12 @@ ls -l .venv/bin/python
 If the Python executable is missing or not executable, repeat the setup above
 on Turing using the same checkout and Python module used for the job.
 
+The batch script enables PyTorch's expandable CUDA allocator segments to reduce
+fragmentation during inference. This can help with allocator fragmentation, but
+does not increase available GPU memory; if CUDA out-of-memory persists, check
+the prompt-token count printed in the job log. The runner includes every file
+under `context/`, including the full flattened netlist.
+
 ## Submit the GPU job
 
 From `LLM/`, submit the batch script:

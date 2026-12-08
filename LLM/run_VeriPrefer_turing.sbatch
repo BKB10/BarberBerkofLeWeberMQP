@@ -22,6 +22,9 @@ cd "$LLM_DIR"
 module load python
 module load cuda
 
+# Helps PyTorch reuse memory when generation needs differently sized allocations.
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+
 VENV_PYTHON="$LLM_DIR/.venv/bin/python"
 if [[ ! -d "$LLM_DIR/.venv" ]]; then
     echo "Virtual environment directory not found: $LLM_DIR/.venv" >&2
