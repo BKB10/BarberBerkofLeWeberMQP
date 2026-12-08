@@ -45,6 +45,10 @@ sbatch run_VeriPrefer_turing.sbatch
 squeue --me
 ```
 
+Submit from `LLM/`: the script uses Slurm's submission directory to locate the
+virtual environment and project files, because Slurm may stage the batch script
+itself under `/var/spool/slurm/`.
+
 The script requests one GPU with at least 48 GB VRAM, 8 CPU cores, 64 GB host
 memory, and 12 hours on the `short` partition. Turing's documented GPU VRAM
 includes 48 GB L40S and larger GPUs; the 14B model is quantized to 4-bit, but

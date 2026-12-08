@@ -12,7 +12,11 @@
 
 set -euo pipefail
 
-LLM_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n "${SLURM_SUBMIT_DIR:-}" ]]; then
+    LLM_DIR="$SLURM_SUBMIT_DIR"
+else
+    LLM_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+fi
 cd "$LLM_DIR"
 
 module load python
