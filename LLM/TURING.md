@@ -23,6 +23,19 @@ roughly 30 GB or more for the Hugging Face download/cache. If your home
 directory does not have enough space, set `HF_HOME` to an appropriate
 user-writable storage location before submitting.
 
+The batch script expects an executable at `LLM/.venv/bin/python` on the Turing
+filesystem. A `.venv` created in a local WSL checkout, or a directory without
+that executable, is not sufficient. To check the environment from the Turing
+login node in `LLM/`, run:
+
+```bash
+ls -ld .venv
+ls -l .venv/bin/python
+```
+
+If the Python executable is missing or not executable, repeat the setup above
+on Turing using the same checkout and Python module used for the job.
+
 ## Submit the GPU job
 
 From `LLM/`, submit the batch script:

@@ -18,9 +18,17 @@ cd "$LLM_DIR"
 module load python
 module load cuda
 
-if [[ ! -x "$LLM_DIR/.venv/bin/python" ]]; then
-    echo "Missing LLM/.venv. Follow the setup instructions in TURING.md." >&2
+VENV_PYTHON="$LLM_DIR/.venv/bin/python"
+if [[ ! -d "$LLM_DIR/.venv" ]]; then
+    echo "Virtual environment directory not found: $LLM_DIR/.venv" >&2
+    echo "Create it on Turing in this checkout; see $LLM_DIR/TURING.md." >&2
     exit 1
 fi
 
-"$LLM_DIR/.venv/bin/python" "$LLM_DIR/run_VeriPrefer.py"
+if [[ ! -x "$VENV_PYTHON" ]]; then
+    echo "Virtual environment exists, but its Python executable is missing or not executable: $VENV_PYTHON" >&2
+    echo "Recreate/install the environment on Turing as described in $LLM_DIR/TURING.md." >&2
+    exit 1
+fi
+
+"$VENV_PYTHON" "$LLM_DIR/run_VeriPrefer.py"
