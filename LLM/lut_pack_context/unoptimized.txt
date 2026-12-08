@@ -1,0 +1,7 @@
+//UNOPTIMIZED VERILOG - no lut packing
+// 5 LUTs, logic depth 3 on `out`
+LUT2 #(.INIT(4'h6)) u1 (.I0(a),  .I1(b),  .O(t1));   // a ^ b
+LUT2 #(.INIT(4'h6)) u2 (.I0(c),  .I1(d),  .O(t2));   // c ^ d
+LUT2 #(.INIT(4'h8)) u3 (.I0(t1), .I1(e),  .O(t3));   // t1 & e
+LUT2 #(.INIT(4'h6)) u4 (.I0(t3), .I1(t2), .O(out));  // t3 ^ t2
+LUT3 #(.INIT(8'h96)) u5 (.I0(a), .I1(b), .I2(c), .O(p)); // a ^ b ^ c

@@ -1,0 +1,3 @@
+Your role is to optimize the following verilog code, labeled UNOPTIMIZED VERILOG
+
+You should perform a LUT Packing operation to try to use let LUTS to implement the code.

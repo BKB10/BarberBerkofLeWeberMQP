@@ -1,30 +1,60 @@
-Write a synthesizable Verilog-2001 module named `chi` that implements the
-Keccak-f[1600] chi step (χ) as purely combinational logic.
+# Task: Public Control Logic Simplification for Secure GHPC Chi
 
-Interface:
-- input  [1599:0] state_in
-- output [1599:0] state_out
+You are helping optimize the secure, post-AGEMA `chi` design described by the
+context files. The goal is to reduce FPGA resource usage by simplifying
+**public control logic only**. This is not a request to rewrite the ordinary
+unmasked `chi` function or to redesign the masking gadget.
 
-State layout:
-The 1600-bit state is a 5x5 array of 64-bit lanes. Lane (x, y), with x and y
-in 0..4, occupies bits [64*(x + 5*y) +: 64]. Bit z of lane (x, y) is
-state_in[64*(x + 5*y) + z], with z in 0..63.
+## Design and source of truth
 
-Function:
-For every x in 0..4, y in 0..4, z in 0..63:
+- The target is the **GHPC** variant. Do not introduce details from other
+  variants.
+- The target post-AGEMA artifact is `chi_GHPC__d1`, with its associated
+  `LUT3_GHPC` gadget hierarchy. Prefer changes to the relevant GHPC source
+  module(s) that can be used to regenerate the artifact; do not hand-rewrite
+  the large flattened netlist.
+- `source/chi_pre_agema.v` and `tb_chi_preAGEMA.sv` define the unmasked
+  functional reference. Preserve their exact lane indexing:
+  `idx(x,y,z) = 64 * (5*x + y) + z`, and
+  `out[idx0] = in[idx0] ^ ((~in[idx1]) & in[idx2])`, where `idx1` and `idx2`
+  use `(y+1) mod 5` and `(y+2) mod 5`.
+- The context includes the complete flattened GHPC netlist and all gadget
+  instances. Base conclusions on the complete supplied files.
 
-  state_out[x][y][z] = state_in[x][y][z] ^ ( ~state_in[(x+1) mod 5][y][z]
-                                           &  state_in[(x+2) mod 5][y][z] )
+## First identify eligible logic
 
-Each row (fixed y) is processed independently, and the operation is bitwise
-across z. The x indices wrap around modulo 5.
+Before proposing a change, identify the exact signal(s), expression(s), and
+module(s) that contain the proposed control logic. A control is **public**
+only if it is independent of secret data, both shares, and fresh randomness.
+Compile-time parameters and other explicitly public configuration may be
+eligible; signals derived from share or gadget data are not.
 
-Requirements:
-- Combinational only: no clock, no reset, no registers, no always @(posedge).
-- Use generate loops (genvar x, y) with continuous assign statements, or a
-  combinational always @(*) block. Do not hard-code all 1600 equations.
-- No $display, initial blocks, delays (#), or other non-synthesizable constructs.
-- Use exactly the module and port names above.
+In particular, do not assume a selector is public because it is used as a
+control. The GHPC `GHPC_Step2` `input_sel` is derived from a registered share,
+so it is secret-dependent and is **not** eligible for public-control
+simplification. Do not simplify or restructure it as though it were public.
 
-Output only the complete Verilog module in a single ```verilog code block,
-with no explanation.
+If you cannot identify a nontrivial control expression that is provably
+public and outside protected share-combining logic, do not invent an
+optimization. Explain what you inspected and report that no safe candidate
+was identified.
+
+## Mandatory security and functional constraints
+
+See `SECURITY_CONTRACT.md` for the full security contract.
+
+## Response format
+
+1. **Eligibility analysis:** name the proposed public control logic and
+   explain why it is independent of shares and fresh randomness. Also name
+   nearby secret-dependent logic that must remain unchanged.
+2. **Candidate:** if a safe optimization exists, provide the complete
+   replacement contents of each source module that must change, with file
+   paths. Do not output an unmasked substitute for the masked GHPC design.
+3. **Expected validation:** list the functional test, equivalent synthesis
+   configuration and resource metrics to compare, and VERICA check required.
+   Clearly mark validation and performance results as not run unless they
+   were actually run.
+
+If no safe public-control optimization is justified, provide the eligibility
+analysis and state that no candidate code should be changed.
