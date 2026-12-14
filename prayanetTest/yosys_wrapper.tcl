@@ -11,7 +11,7 @@
 #close $fp
 
 
-set VERILOG_FILES sq_extractor.v
+set VERILOG_FILES rtl/sq_extractor.v
 set TOP_MODULE sq_extractor
 
 set fp [open "synthesize.ys" r]

@@ -1,8 +1,13 @@
 read_verilog $VERILOG_FILES
 #read_verilog -lib LIB/custom_cells.v
 
+hierarchy -check -top $TOP_MODULE
+proc
+
+async2sync
+
 setattr -set keep_hierarchy 1;
-synth_xilinx -top $TOP_MODULE
+synth_xilinx -top $TOP_MODULE -noclkbuf -noiopad -nowidelut -nocarry
 #dfflibmap -liberty LIB/custom_cells.lib
 #abc -liberty LIB/custom_cells.lib
 opt_clean
