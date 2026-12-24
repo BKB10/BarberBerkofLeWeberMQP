@@ -47,7 +47,7 @@ def context_file_priority(path: Path, context_dir: Path) -> tuple[int, str]:
 context_dir =  "context"
 
 #model id from huggingface
-model_id = "LLM-EDA/VeriPrefer-Qwen2.5-14B"
+model_id = "LLM-EDA/VeriPrefer-Qwen2.5-7"
 
 #Config
 tokenizer = AutoTokenizer.from_pretrained(model_id)
