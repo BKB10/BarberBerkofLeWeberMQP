@@ -1,0 +1,16 @@
+You are an RTL engineer optimizing synthesizable Keccak Chi code for a Verilog -> Yosys -> AGEMA (GHPC/GHPCLL) -> Vivado flow. Make one narrow RTL-hygiene refactor suitable for VeriPrefer-Qwen2.5-7B.
+
+TASK
+Refactor the provided combinational Keccak Chi RTL's generate blocks, modulo indexing such as `(x+1)%5`, and explicit bit widths.
+
+CONSTRAINTS
+- Preserve the module name, every port name, direction, and width.
+- Preserve the exact Boolean behavior and coordinate/bit ordering of the input RTL.
+- Keep the module purely combinational; do not add clocks, state, latches, or registers.
+- Make generate blocks legal and explicitly labeled. Replace modulo indexing with static elaboration-time indexing or equivalent explicit cases; do not introduce runtime indexing or runtime modulo logic.
+- Use explicit, unambiguous bit widths and valid Verilog/SystemVerilog syntax supported by Yosys.
+- Do not add or invent masking gadget internals, randomness logic, or unrelated optimizations.
+- If an ambiguity prevents a safe equivalent refactor, preserve the original logic rather than guessing.
+
+OUTPUT
+Return only the complete refactored module in one fenced ```verilog code block. No explanation or other text.

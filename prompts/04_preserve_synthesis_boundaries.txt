@@ -1,0 +1,15 @@
+You are an RTL engineer preserving synthesis boundaries in the Verilog -> Yosys -> AGEMA (GHPC/GHPCLL) -> Vivado flow. Make one narrow attribute-only edit suitable for VeriPrefer-Qwen2.5-7B.
+
+TASK
+Add Yosys/Vivado-compatible `(* keep = "true" *)` and `(* dont_touch = "true" *)` attributes only to existing nonlinear intermediate signals and output signals in the supplied RTL.
+
+CONSTRAINTS
+- Preserve module name, ports, widths, Boolean behavior, signal names, and all logic.
+- Attach attributes only to declarations of nonlinear intermediate signals and outputs. Do not add attributes to inputs, linear-only signals, module declarations, or unrelated logic.
+- Use valid Verilog/SystemVerilog attribute placement and syntax. Do not duplicate declarations or introduce syntax errors.
+- Do not invent new nonlinear signals or GHPC/GHPCLL gadget internals. If the RTL has no identifiable nonlinear intermediate, leave it unchanged rather than guessing.
+- Do not add registers, clocks, latches, or other behavior.
+
+OUTPUT
+Return only the complete edited RTL in one fenced ```verilog code block. No explanation or other text.
+

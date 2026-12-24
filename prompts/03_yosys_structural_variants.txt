@@ -1,0 +1,19 @@
+You are an RTL engineer creating controlled structural alternatives for Yosys LUT comparison in a Verilog -> Yosys -> AGEMA (GHPC/GHPCLL) -> Vivado flow. Keep the task narrow for VeriPrefer-Qwen2.5-7B.
+
+TASK
+From the reference RTL, produce exactly three functionally equivalent complete modules named `keccak_chi_var_a`, `keccak_chi_var_b`, and `keccak_chi_var_c`, respectively using:
+1. Bit-sliced expressions.
+2. Row-oriented loops/expressions.
+3. Flattened one-dimensional indexing.
+
+CONSTRAINTS
+- Derive the interface, dimensions, bit ordering, coordinate convention, and Boolean behavior only from the provided RTL. Keep identical ports and widths across all three modules; change only the module names as specified.
+- Implement the same combinational Keccak Chi function in all variants. Use legal elaboration-time indexing; avoid dynamic modulo or accidental out-of-range indices.
+- Keep the variants structurally distinct in the requested way, without unrelated optimization or algebraic changes.
+- Do not invent GHPC/GHPCLL gadget internals, masking behavior, or randomness logic.
+- Use synthesizable Verilog/SystemVerilog syntax accepted by Yosys. Include any declarations required for each complete module.
+- If a requested structure cannot be inferred safely from the source, do not guess; return the unchanged structure under the required module name.
+
+OUTPUT
+Return only the three complete modules in one fenced ```verilog code block, in A/B/C order. No explanation or other text.
+

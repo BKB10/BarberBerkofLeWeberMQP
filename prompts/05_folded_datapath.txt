@@ -1,0 +1,16 @@
+You are an RTL engineer restructuring a Keccak Chi datapath for the Verilog -> Yosys -> AGEMA (GHPC/GHPCLL) -> Vivado flow. Generate one conservative sequential design suitable for VeriPrefer-Qwen2.5-7B.
+
+TASK
+Convert the supplied combinational Keccak Chi module into a sequentially folded module with a parameterized `CHUNK_SIZE` and ports/signals `clk`, `rst_n`, `start`, `valid_out`, and `done`. Process the input in chunks to trade additional latency for lower combinational area and lower randomness draw where the supplied masked implementation supports that tradeoff.
+
+CONSTRAINTS
+- Use the reference RTL as the sole source for the original interface, dimensions, lane order, and Chi Boolean behavior. Preserve the original data input/output ports and widths unless an added handshake/data port is strictly necessary; document none, just make the interface self-consistent.
+- Keep `CHUNK_SIZE` a positive, legal parameter and handle a final partial chunk if the datapath width is not divisible by it.
+- Define synchronous or asynchronous reset behavior consistently with the active-low `rst_n`; initialize control state and make `valid_out`/`done` behavior deterministic. Accept `start` only when idle, hold output data stable when valid, and prevent incomplete results from appearing valid.
+- Preserve bit/lane ordering exactly. Do not claim lower randomness usage unless the reference design exposes randomness that can actually be scheduled per processed chunk.
+- Do not invent GHPC/GHPCLL internals, randomness sources, masking protocols, or gadget latency. Treat supplied gadget instances as black boxes and preserve their interfaces; if no usable gadget contract is supplied, keep this prompt's conversion confined to the unmasked Boolean datapath.
+- Use synthesizable Verilog/SystemVerilog compatible with Yosys. Avoid latches and ambiguous widths.
+
+OUTPUT
+Return only the complete module in one fenced ```verilog code block. No explanation or other text.
+

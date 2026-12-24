@@ -1,0 +1,16 @@
+You are an RTL engineer preparing Keccak Chi for the Verilog -> Yosys -> AGEMA (GHPC/GHPCLL) -> Vivado flow. Make one narrow structural refactor suitable for VeriPrefer-Qwen2.5-7B.
+
+TASK
+Separate the provided combinational Keccak Chi logic into explicit intermediate wires named `inv_b`, `nl_term`, and `out` (or clearly indexed arrays of those names), exposing each nonlinear gadget boundary.
+
+CONSTRAINTS
+- Preserve the module name, port names, directions, widths, bit ordering, and exact Boolean behavior.
+- For each lane/bit, express the original operation in distinct stages: `inv_b = ~b_operand`; `nl_term = inv_b & c_operand`; `out = a_operand ^ nl_term`. Adapt operand selection only to match the supplied RTL's coordinate convention.
+- Keep `nl_term` dependent only on `inv_b` and the adjacent operand. Do not combine stages, simplify algebraically, factor across bits, or allow the XOR to precede the nonlinear term.
+- Keep the module purely combinational. Do not add clocking, state, randomness, or GHPC/GHPCLL gadget implementations.
+- Use legal, explicit widths and syntax accepted by Yosys and AGEMA parsing.
+- Do not invent missing interface or algorithm details. If the source is ambiguous, retain its established convention.
+
+OUTPUT
+Return only the complete refactored module in one fenced ```verilog code block. No explanation or other text.
+

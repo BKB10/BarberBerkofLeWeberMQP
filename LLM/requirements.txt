@@ -1,0 +1,5 @@
+accelerate
+torch
+pathlib
+transformers
+bitsandbytes>=0.46.1

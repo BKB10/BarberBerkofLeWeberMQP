@@ -43,13 +43,35 @@ def context_file_priority(path: Path, context_dir: Path) -> tuple[int, str]:
     return priority, relative_path
 
 
-#context directory
-context_dir =  "context"
+script_dir = Path(__file__).resolve().parent
+context_dir = script_dir / "context"
+prompt_dir = script_dir.parent / "prompts"
+output_dir = script_dir / "model_outputs"
 
-#model id from huggingface
+# model id from Hugging Face
 model_id = "LLM-EDA/VeriPrefer-Qwen2.5-14B"
 
-#Config
+if not context_dir.is_dir():
+    raise FileNotFoundError(f"Context directory does not exist: {context_dir}")
+if not prompt_dir.is_dir():
+    raise FileNotFoundError(f"Prompt directory does not exist: {prompt_dir}")
+
+context_files = sorted(path for path in context_dir.rglob("*") if path.is_file())
+if not context_files:
+    raise FileNotFoundError(f"No context files found under: {context_dir}")
+
+prompt_files = sorted(path for path in prompt_dir.glob("*.txt") if path.is_file())
+if not prompt_files:
+    raise FileNotFoundError(f"No .txt prompt files found under: {prompt_dir}")
+
+context = "\n\n".join(
+    f"--- {path.relative_to(context_dir).as_posix()} ---\n{read_context_file(path)}"
+    for path in sorted(
+        context_files,
+        key=lambda path: context_file_priority(path, context_dir),
+    )
+)
+
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 
 bnb_config = BitsAndBytesConfig(
@@ -58,56 +80,51 @@ bnb_config = BitsAndBytesConfig(
     bnb_4bit_quant_type="nf4"
 )
 
-# Read all context files in a stable order.
-context_dir = Path(__file__).resolve().parent / context_dir
-if not context_dir.is_dir():
-    raise FileNotFoundError(f"Context directory does not exist: {context_dir}")
-
-context_files = sorted(path for path in context_dir.rglob("*") if path.is_file())
-if not context_files:
-    raise FileNotFoundError(f"No context files found under: {context_dir}")
-
-prompt = "\n\n".join(
-    f"--- {path.relative_to(context_dir).as_posix()} ---\n{read_context_file(path)}"
-    for path in sorted(
-        context_files,
-        key=lambda path: context_file_priority(path, context_dir),
-    )
-)
-
-messages = [
-    {"role": "system", "content": "You are a helpful Verilog hardware design assistant."},
-    {"role": "user", "content": prompt}
-]
-
-text = tokenizer.apply_chat_template(
-    messages,
-    tokenize=False,
-    add_generation_prompt=True
-)
-
-model_inputs = tokenizer([text], return_tensors="pt")
-print(f"Full context prompt contains {model_inputs.input_ids.shape[1]} tokens.")
-
 model = AutoModelForCausalLM.from_pretrained(
     model_id,
     quantization_config=bnb_config,
     device_map="auto"
 )
-model_inputs = model_inputs.to(model.device)
 
-#Generate the result
-generated_ids = model.generate(
-    **model_inputs,
-    max_new_tokens=MAX_NEW_TOKENS
-)
+output_dir.mkdir(parents=True, exist_ok=True)
 
-# Trim the input prompt tokens from the output
-generated_ids = [
-    output_ids[len(input_ids):] for input_ids, output_ids in zip(model_inputs.input_ids, generated_ids)
-]
+for prompt_file in prompt_files:
+    prompt = read_context_file(prompt_file)
+    user_content = (
+        "Use the complete project context below together with this task prompt.\n\n"
+        f"PROJECT CONTEXT\n{context}\n\n"
+        f"TASK PROMPT ({prompt_file.name})\n{prompt}"
+    )
+    messages = [
+        {"role": "system", "content": "You are a helpful Verilog hardware design assistant."},
+        {"role": "user", "content": user_content}
+    ]
 
-response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
-print("Generated response, stored in model_output.txt:", response)
-Path("./model_output.txt").write_text(response, encoding="utf-8")
+    text = tokenizer.apply_chat_template(
+        messages,
+        tokenize=False,
+        add_generation_prompt=True
+    )
+
+    model_inputs = tokenizer([text], return_tensors="pt")
+    print(
+        f"{prompt_file.name}: full context prompt contains "
+        f"{model_inputs.input_ids.shape[1]} tokens."
+    )
+    model_inputs = model_inputs.to(model.device)
+
+    generated_ids = model.generate(
+        **model_inputs,
+        max_new_tokens=MAX_NEW_TOKENS
+    )
+
+    generated_ids = [
+        output_ids[len(input_ids):]
+        for input_ids, output_ids in zip(model_inputs.input_ids, generated_ids)
+    ]
+    response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
+
+    output_file = output_dir / f"{prompt_file.stem}_output.txt"
+    output_file.write_text(response, encoding="utf-8")
+    print(f"Generated response stored in {output_file}")
 
