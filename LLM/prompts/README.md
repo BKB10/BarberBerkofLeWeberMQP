@@ -1,4 +1,4 @@
-# VeriPrefer-Qwen2.5-7B Chi prompt templates
+# VeriPrefer-Qwen2.5-Coder-7B Chi prompt templates
 
 - `01_rtl_generate_hygiene.txt` — RTL generate-loop and width hygiene
 - `02_separate_linear_nonlinear.txt` — Explicit linear/nonlinear intermediate signals

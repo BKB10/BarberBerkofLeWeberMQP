@@ -1,6 +1,6 @@
 # Running VeriPrefer on WPI Turing
 
-`run_VeriPrefer.py` loads `LLM-EDA/VeriPrefer-Qwen2.5-7B` in 4-bit NF4 mode
+`run_VeriPrefer.py` loads `LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B` in 4-bit NF4 mode
 and reads the existing `LLM/context/` tree. The Turing submission helper creates
 one Slurm array task per `.txt` file directly under `LLM/prompts/`. Each task
 loads the model and generates a response for only its assigned prompt.
@@ -78,7 +78,7 @@ retain their error log in the prompt-specific directory. If running on Turing's
 
 ## References
 
-- [VeriPrefer-Qwen2.5-7B model](https://huggingface.co/LLM-EDA/VeriPrefer-Qwen2.5-7B)
+- [VeriPrefer-Qwen2.5-Coder-7B model](https://huggingface.co/LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B)
 - [Turing: Writing a SLURM submission script](https://docs.turing.wpi.edu/getting-started/writing/)
 - [Turing: SLURM guide](https://docs.turing.wpi.edu/getting-started/slurm_guide/)
 - [Turing: Python environments](https://docs.turing.wpi.edu/software/python/)

@@ -68,7 +68,7 @@ context_dir = script_dir / "context"
 prompt_dir = script_dir / "prompts"
 
 # model id from Hugging Face
-model_id = "LLM-EDA/VeriPrefer-Qwen2.5-7B"
+model_id = "LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B"
 
 if not context_dir.is_dir():
     raise FileNotFoundError(f"Context directory does not exist: {context_dir}")

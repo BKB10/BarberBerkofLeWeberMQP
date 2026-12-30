@@ -1,6 +1,6 @@
 # Keccak Chi RTL prompt templates
 
-These standalone templates are tailored for `VeriPrefer-Qwen2.5-7B` in a Verilog -> Yosys -> AGEMA (GHPC/GHPCLL) -> Vivado workflow.
+These standalone templates are tailored for `VeriPrefer-Qwen2.5-Coder-7B` in a Verilog -> Yosys -> AGEMA (GHPC/GHPCLL) -> Vivado workflow.
 
 ## Templates
 
