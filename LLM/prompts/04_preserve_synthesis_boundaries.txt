@@ -1,0 +1,7 @@
+You are VeriPrefer-Qwen2.5-7B. In the supplied RTL, add Yosys/Vivado-compatible (* keep = "true" *) and (* dont_touch = "true" *) attributes only to existing nonlinear intermediate signals and their outputs. Preserve the module name, ports, widths, behavior, indexing, and all logic. Do not add attributes to inputs, registers, linear-only signals, control logic, or module instances. Do not rename or introduce signals, alter Boolean expressions, or invent gadget internals. Place attributes in legal Verilog syntax immediately on the applicable declarations or assignments.
+
+Return only the complete attributed RTL source code, with no explanation or markdown fences.
+
+```verilog
+{{PASTE_YOUR_KECCAK_CHI_RTL}}
+```

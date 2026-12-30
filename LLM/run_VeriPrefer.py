@@ -1,8 +1,27 @@
+import argparse
+from datetime import datetime
 import torch
 from pathlib import Path
 from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
 
 MAX_NEW_TOKENS = 256
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Generate one VeriPrefer response for one prompt template."
+    )
+    parser.add_argument(
+        "--prompt",
+        required=True,
+        help="Name of one .txt prompt file directly under LLM/prompts/",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="Directory for this run's response (defaults to a timestamped directory).",
+    )
+    return parser.parse_args()
 
 
 def read_context_file(path: Path) -> str:
@@ -43,26 +62,29 @@ def context_file_priority(path: Path, context_dir: Path) -> tuple[int, str]:
     return priority, relative_path
 
 
+args = parse_args()
 script_dir = Path(__file__).resolve().parent
 context_dir = script_dir / "context"
-prompt_dir = script_dir.parent / "prompts"
-output_dir = script_dir / "model_outputs"
+prompt_dir = script_dir / "prompts"
 
 # model id from Hugging Face
-model_id = "LLM-EDA/VeriPrefer-Qwen2.5-14B"
+model_id = "LLM-EDA/VeriPrefer-Qwen2.5-7B"
 
 if not context_dir.is_dir():
     raise FileNotFoundError(f"Context directory does not exist: {context_dir}")
 if not prompt_dir.is_dir():
     raise FileNotFoundError(f"Prompt directory does not exist: {prompt_dir}")
 
+prompt_name = Path(args.prompt)
+if prompt_name.name != args.prompt or prompt_name.suffix.lower() != ".txt":
+    raise ValueError("--prompt must be a .txt filename directly under LLM/prompts/")
+prompt_file = prompt_dir / prompt_name
+if not prompt_file.is_file():
+    raise FileNotFoundError(f"Prompt file does not exist: {prompt_file}")
+
 context_files = sorted(path for path in context_dir.rglob("*") if path.is_file())
 if not context_files:
     raise FileNotFoundError(f"No context files found under: {context_dir}")
-
-prompt_files = sorted(path for path in prompt_dir.glob("*.txt") if path.is_file())
-if not prompt_files:
-    raise FileNotFoundError(f"No .txt prompt files found under: {prompt_dir}")
 
 context = "\n\n".join(
     f"--- {path.relative_to(context_dir).as_posix()} ---\n{read_context_file(path)}"
@@ -71,6 +93,18 @@ context = "\n\n".join(
         key=lambda path: context_file_priority(path, context_dir),
     )
 )
+
+if args.output_dir is None:
+    run_timestamp = datetime.now().strftime("%Y%m%dT%H%M%S_%f")
+    output_dir = (
+        script_dir
+        / "model_outputs"
+        / prompt_file.stem
+        / run_timestamp
+    )
+else:
+    output_dir = args.output_dir.resolve()
+output_dir.mkdir(parents=True, exist_ok=True)
 
 tokenizer = AutoTokenizer.from_pretrained(model_id)
 
@@ -86,45 +120,43 @@ model = AutoModelForCausalLM.from_pretrained(
     device_map="auto"
 )
 
-output_dir.mkdir(parents=True, exist_ok=True)
+prompt = read_context_file(prompt_file)
+user_content = (
+    "Use the complete project context below together with this task prompt.\n\n"
+    f"PROJECT CONTEXT\n{context}\n\n"
+    f"TASK PROMPT ({prompt_file.name})\n{prompt}"
+)
+messages = [
+    {"role": "system", "content": "You are a helpful Verilog hardware design assistant."},
+    {"role": "user", "content": user_content}
+]
 
-for prompt_file in prompt_files:
-    prompt = read_context_file(prompt_file)
-    user_content = (
-        "Use the complete project context below together with this task prompt.\n\n"
-        f"PROJECT CONTEXT\n{context}\n\n"
-        f"TASK PROMPT ({prompt_file.name})\n{prompt}"
-    )
-    messages = [
-        {"role": "system", "content": "You are a helpful Verilog hardware design assistant."},
-        {"role": "user", "content": user_content}
-    ]
+text = tokenizer.apply_chat_template(
+    messages,
+    tokenize=False,
+    add_generation_prompt=True
+)
 
-    text = tokenizer.apply_chat_template(
-        messages,
-        tokenize=False,
-        add_generation_prompt=True
-    )
+model_inputs = tokenizer([text], return_tensors="pt")
+print(
+    f"{prompt_file.name}: full context prompt contains "
+    f"{model_inputs.input_ids.shape[1]} tokens.",
+    flush=True,
+)
+model_inputs = model_inputs.to(model.device)
 
-    model_inputs = tokenizer([text], return_tensors="pt")
-    print(
-        f"{prompt_file.name}: full context prompt contains "
-        f"{model_inputs.input_ids.shape[1]} tokens."
-    )
-    model_inputs = model_inputs.to(model.device)
+generated_ids = model.generate(
+    **model_inputs,
+    max_new_tokens=MAX_NEW_TOKENS
+)
 
-    generated_ids = model.generate(
-        **model_inputs,
-        max_new_tokens=MAX_NEW_TOKENS
-    )
+generated_ids = [
+    output_ids[len(input_ids):]
+    for input_ids, output_ids in zip(model_inputs.input_ids, generated_ids)
+]
+response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
 
-    generated_ids = [
-        output_ids[len(input_ids):]
-        for input_ids, output_ids in zip(model_inputs.input_ids, generated_ids)
-    ]
-    response = tokenizer.batch_decode(generated_ids, skip_special_tokens=True)[0]
-
-    output_file = output_dir / f"{prompt_file.stem}_output.txt"
-    output_file.write_text(response, encoding="utf-8")
-    print(f"Generated response stored in {output_file}")
+output_file = output_dir / "response.txt"
+output_file.write_text(response, encoding="utf-8")
+print(f"Generated response stored in {output_file}", flush=True)
 

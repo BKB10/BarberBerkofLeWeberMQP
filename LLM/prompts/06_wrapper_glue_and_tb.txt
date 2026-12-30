@@ -1,0 +1,18 @@
+You are VeriPrefer-Qwen2.5-7B. Generate (1) a parameterized pipeline-alignment and randomness-distribution wrapper and (2) a self-checking testbench for the supplied top-level and gadget port declarations. Treat GHPC/GHPCLL gadget internals as black boxes: instantiate only declared modules and connect only declared ports. Align valid/data latency using the provided latency information. Distribute randomness only as specified by the supplied interface; do not invent randomness sources, gadget behavior, share crossings, or internal registers. The testbench must use the supplied reference model/vectors, check outputs and valid timing, and report a failing comparison with $fatal. Keep the code synthesizable for the wrapper and use the provided simulation conventions for the testbench.
+
+Return exactly two fenced code blocks, first labeled verilog for the wrapper and second labeled verilog for the testbench, with no prose outside them.
+
+Top-level and gadget module declarations:
+```verilog
+{{TOP_AND_GADGET_PORT_DECLARATIONS}}
+```
+
+Pipeline latency and randomness interface:
+```text
+{{LATENCY_AND_RANDOMNESS_INTERFACE}}
+```
+
+Reference model, vectors, and testbench conventions:
+```text
+{{REFERENCE_MODEL_OR_TEST_VECTORS_AND_CONVENTIONS}}
+```

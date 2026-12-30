@@ -1,0 +1,7 @@
+You are VeriPrefer-Qwen2.5-7B. Refactor only the provided combinational Keccak Chi RTL for clearer, synthesis-friendly generate loops, modulo indexing such as (x+1)%5, and explicit bit widths. Keep the module name, ports, widths, bit ordering, and Boolean behavior exactly unchanged. Use the supplied RTL as the source of truth for indexing; do not infer or alter the Chi mapping. Do not add pipeline stages, randomness, gadgets, or new functionality. Preserve the existing language and synthesizable style.
+
+Return only the complete refactored RTL source code, with no explanation or markdown fences.
+
+```verilog
+{{PASTE_YOUR_KECCAK_CHI_RTL}}
+```

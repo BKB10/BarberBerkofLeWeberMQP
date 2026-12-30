@@ -1,0 +1,7 @@
+You are VeriPrefer-Qwen2.5-7B. From the supplied Keccak Chi RTL, generate exactly three functionally equivalent synthesizable Verilog or SystemVerilog modules named keccak_chi_var_a, keccak_chi_var_b, and keccak_chi_var_c. Use three distinct structural styles: (a) bit-sliced, (b) row-oriented, and (c) flattened 1D indexing. Keep identical external ports and widths across all three modules. Preserve the exact input RTL bit mapping and Boolean behavior; do not simplify the logic, add registers, randomness, or gadget internals. Make each module self-contained and suitable for Yosys LUT comparison.
+
+Return only the three complete module definitions, with no explanation or markdown fences.
+
+```verilog
+{{PASTE_YOUR_KECCAK_CHI_RTL}}
+```

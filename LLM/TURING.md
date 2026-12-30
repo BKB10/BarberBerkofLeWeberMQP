@@ -1,10 +1,9 @@
 # Running VeriPrefer on WPI Turing
 
-`run_VeriPrefer.py` loads `LLM-EDA/VeriPrefer-Qwen2.5-14B` in 4-bit NF4 mode
-and reads the existing `LLM/context/` tree. It writes the response to
-`LLM/model_output.txt`. The model's Hugging Face card has no usage instructions;
-it identifies the checkpoint as BF16 safetensors, so this keeps the existing
-runner's 4-bit loading approach for inference.
+`run_VeriPrefer.py` loads `LLM-EDA/VeriPrefer-Qwen2.5-7B` in 4-bit NF4 mode
+and reads the existing `LLM/context/` tree. The Turing submission helper creates
+one Slurm array task per `.txt` file directly under `LLM/prompts/`. Each task
+loads the model and generates a response for only its assigned prompt.
 
 ## One-time environment setup
 
@@ -42,39 +41,44 @@ does not increase available GPU memory; if CUDA out-of-memory persists, check
 the prompt-token count printed in the job log. The runner includes every file
 under `context/`, including the full flattened netlist.
 
-## Submit the GPU job
+## Submit one job per prompt
 
-From `LLM/`, submit the batch script:
+From `LLM/` on Turing, submit the prompt array:
 
 ```bash
-sbatch run_VeriPrefer_turing.sbatch
+./submit_VeriPrefer_turing.sh
 squeue --me
 ```
 
-Submit from `LLM/`: the script uses Slurm's submission directory to locate the
-virtual environment and project files, because Slurm may stage the batch script
-itself under `/var/spool/slurm/`.
+The helper sorts the prompt filenames and maps one array index to each `.txt`
+file. Add or remove prompt files and resubmit to update the array size. It also
+creates `run_logs/slurm/` before submission because Slurm opens its output files
+before the batch script starts.
 
 The script requests one GPU with at least 48 GB VRAM, 8 CPU cores, 64 GB host
 memory, and 12 hours on the `short` partition. Turing's documented GPU VRAM
-includes 48 GB L40S and larger GPUs; the 14B model is quantized to 4-bit, but
-the full `context/` prompt and generation cache also consume memory. Increase
-the requested VRAM or host memory if the job is killed for memory pressure.
-Do not request extra GPUs unless you intentionally want `device_map="auto"` to
-spread the model across them.
+includes 48 GB L40S and larger GPUs. The model is quantized to 4-bit, but the
+full `context/` prompt and generation cache also consume memory. Increase the
+requested VRAM or host memory if the job is killed for memory pressure. Do not
+request extra GPUs unless you intentionally want `device_map="auto"` to spread
+the model across them.
 
-The generated Slurm output and error logs are named `veriprefer-<job-id>.out`
-and `veriprefer-<job-id>.err`. The model response is saved as
-`LLM/model_output.txt`; it is overwritten by each run.
+Files are grouped by prompt and run ID:
 
-If running on Turing's `academic` partition, note that the documentation limits
-it to A30 GPUs (24 GB each). The default 48 GB GPU request will not match those
-nodes; reducing that requirement may still leave insufficient VRAM for this
-model and the full context prompt.
+- Responses: `model_outputs/<prompt-stem>/<job-id>_<array-index>/response.txt`
+- Python stdout/stderr: `run_logs/prompts/<prompt-stem>/<job-id>_<array-index>.out`
+  and `.err`
+- Slurm stdout/stderr: `run_logs/slurm/veriprefer-<array-job-id>_<array-index>.out`
+  and `.err`
+
+The Slurm log includes the array index and prompt filename. Failed Python runs
+retain their error log in the prompt-specific directory. If running on Turing's
+`academic` partition, note that its documented GPU access is limited to A30
+(24 GB); the default 48 GB VRAM request will not match those nodes.
 
 ## References
 
-- [VeriPrefer-Qwen2.5-14B model card](https://huggingface.co/LLM-EDA/VeriPrefer-Qwen2.5-14B)
+- [VeriPrefer-Qwen2.5-7B model](https://huggingface.co/LLM-EDA/VeriPrefer-Qwen2.5-7B)
 - [Turing: Writing a SLURM submission script](https://docs.turing.wpi.edu/getting-started/writing/)
 - [Turing: SLURM guide](https://docs.turing.wpi.edu/getting-started/slurm_guide/)
 - [Turing: Python environments](https://docs.turing.wpi.edu/software/python/)
