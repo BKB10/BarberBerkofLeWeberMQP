@@ -1,0 +1,3 @@
+```verilog
+{{NO_SAFE_EDIT}}
+```

@@ -1,0 +1,95 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files:  25%|██▌       | 1/4 [00:07<00:23,  7.72s/it]Fetching 4 files:  50%|█████     | 2/4 [00:14<00:14,  7.40s/it]Fetching 4 files:  75%|███████▌  | 3/4 [00:23<00:07,  7.75s/it]Fetching 4 files: 100%|██████████| 4/4 [00:23<00:00,  5.78s/it]
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]Loading weights:   0%|          | 1/339 [00:00<02:45,  2.05it/s]Loading weights:   1%|          | 2/339 [00:02<08:39,  1.54s/it]Loading weights:   1%|          | 4/339 [00:02<03:32,  1.58it/s]Loading weights:   2%|▏         | 6/339 [00:03<02:06,  2.64it/s]Loading weights:   5%|▍         | 16/339 [00:03<00:31, 10.34it/s]Loading weights:   6%|▌         | 20/339 [00:03<00:25, 12.28it/s]Loading weights:   8%|▊         | 28/339 [00:03<00:15, 19.59it/s]Loading weights:   9%|▉         | 32/339 [00:03<00:15, 20.10it/s]Loading weights:  12%|█▏        | 40/339 [00:03<00:10, 27.49it/s]Loading weights:  13%|█▎        | 45/339 [00:04<00:10, 27.49it/s]Loading weights:  15%|█▌        | 52/339 [00:04<00:08, 33.23it/s]Loading weights:  17%|█▋        | 57/339 [00:04<00:08, 32.51it/s]Loading weights:  19%|█▉        | 64/339 [00:04<00:07, 38.89it/s]Loading weights:  20%|██        | 69/339 [00:04<00:07, 34.74it/s]Loading weights:  22%|██▏       | 76/339 [00:04<00:06, 40.49it/s]Loading weights:  24%|██▍       | 81/339 [00:04<00:06, 37.60it/s]Loading weights:  26%|██▌       | 88/339 [00:05<00:05, 43.67it/s]Loading weights:  27%|██▋       | 93/339 [00:05<00:06, 39.79it/s]Loading weights:  29%|██▉       | 100/339 [00:05<00:05, 42.84it/s]Loading weights:  31%|███       | 105/339 [00:05<00:05, 39.81it/s]Loading weights:  33%|███▎      | 112/339 [00:05<00:04, 46.00it/s]Loading weights:  35%|███▍      | 117/339 [00:05<00:05, 40.90it/s]Loading weights:  37%|███▋      | 124/339 [00:05<00:04, 43.82it/s]Loading weights:  38%|███▊      | 129/339 [00:06<00:05, 39.15it/s]Loading weights:  40%|████      | 136/339 [00:06<00:04, 45.08it/s]Loading weights:  42%|████▏     | 141/339 [00:06<00:04, 40.14it/s]Loading weights:  44%|████▎     | 148/339 [00:06<00:04, 46.07it/s]Loading weights:  45%|████▌     | 153/339 [00:06<00:04, 41.40it/s]Loading weights:  47%|████▋     | 160/339 [00:06<00:03, 46.92it/s]Loading weights:  49%|████▊     | 165/339 [00:06<00:04, 41.78it/s]Loading weights:  51%|█████     | 172/339 [00:07<00:03, 47.30it/s]Loading weights:  53%|█████▎    | 178/339 [00:07<00:03, 41.69it/s]Loading weights:  55%|█████▍    | 185/339 [00:07<00:03, 41.10it/s]Loading weights:  57%|█████▋    | 192/339 [00:07<00:03, 46.09it/s]Loading weights:  58%|█████▊    | 197/339 [00:07<00:03, 41.16it/s]Loading weights:  60%|██████    | 204/339 [00:07<00:02, 46.60it/s]Loading weights:  62%|██████▏   | 209/339 [00:07<00:03, 41.91it/s]Loading weights:  64%|██████▎   | 216/339 [00:08<00:02, 47.21it/s]Loading weights:  65%|██████▌   | 222/339 [00:08<00:02, 40.28it/s]Loading weights:  69%|██████▊   | 233/339 [00:08<00:01, 53.11it/s]Loading weights:  72%|███████▏  | 244/339 [00:08<00:01, 64.39it/s]Loading weights:  74%|███████▍  | 252/339 [00:08<00:01, 66.47it/s]Loading weights:  77%|███████▋  | 260/339 [00:08<00:01, 63.86it/s]Loading weights:  79%|███████▉  | 269/339 [00:08<00:01, 68.84it/s]Loading weights:  83%|████████▎ | 280/339 [00:08<00:00, 77.57it/s]Loading weights:  85%|████████▌ | 289/339 [00:09<00:00, 79.19it/s]Loading weights:  88%|████████▊ | 298/339 [00:09<00:00, 72.59it/s]Loading weights:  90%|█████████ | 306/339 [00:09<00:00, 66.28it/s]Loading weights:  94%|█████████▎| 317/339 [00:09<00:00, 72.26it/s]Loading weights:  97%|█████████▋| 328/339 [00:09<00:00, 79.39it/s]Loading weights:  99%|█████████▉| 337/339 [00:09<00:00, 80.52it/s]Loading weights: 100%|██████████| 339/339 [00:09<00:00, 35.03it/s]
+Fetching 7 files:   0%|          | 0/7 [00:00<?, ?it/s]Fetching 7 files: 100%|██████████| 7/7 [00:00<00:00, 683.22it/s]
+Fetching 8 files:   0%|          | 0/8 [00:00<?, ?it/s]Fetching 8 files: 100%|██████████| 8/8 [00:00<00:00, 685.89it/s]
+Fetching 21 files:   0%|          | 0/21 [00:00<?, ?it/s]Fetching 21 files: 100%|██████████| 21/21 [00:00<00:00, 657.11it/s]
+[transformers] Token indices sequence length is longer than the specified maximum sequence length for this model (270983 > 32768). Running this sequence through the model will result in indexing errors
+/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/triton/knobs.py:504: UserWarning: TRITON_DEFAULT_FP_FUSION is unset: defaulting to FP fusion ENABLED for backward compatibility in Triton 3.9. The default will change to DISABLED in Triton 3.10; set TRITON_DEFAULT_FP_FUSION=1 to keep fusion enabled or =0 to adopt the new default early and silence this warning.
+  warn_once(FP_FUSION_DEFAULT_WARNING)
+[W1230 00:35:13.522366712 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22347776, total: 47667740672).
+[W1230 00:35:21.561255495 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22347776, total: 47667740672).
+[W1230 00:35:25.641472543 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22347776, total: 47667740672).
+[W1230 00:35:29.679492664 CUDACachingAllocator.cpp:623] expandable_segments: memory mapping failed with OOM on device 0 while trying to map 20971520 bytes (free: 22347776, total: 47667740672).
+Traceback (most recent call last):
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/run_VeriPrefer.py", line 148, in <module>
+    generated_ids = model.generate(
+        **model_inputs,
+        max_new_tokens=MAX_NEW_TOKENS
+    )
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/utils/_contextlib.py", line 158, in no_grad
+    return func(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/generation/utils.py", line 3008, in generate
+    result = decoding_method(
+        self,
+    ...<5 lines>...
+        **model_kwargs,
+    )
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/generation/utils.py", line 3205, in _sample
+    outputs = self._prefill(
+        input_ids,
+    ...<2 lines>...
+        is_first_iteration=not generation_config.is_assistant,
+    )
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/generation/utils.py", line 4349, in _prefill
+    return self(**model_inputs, return_dict=True)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1081, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 447, in forward
+    outputs: BaseModelOutputWithPast = self.model(
+                                       ~~~~~~~~~~^
+        input_ids=input_ids,
+        ^^^^^^^^^^^^^^^^^^^^
+    ...<5 lines>...
+        **kwargs,
+        ^^^^^^^^^
+    )
+    ^
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/generic.py", line 1227, in wrapper
+    output = func(self, *args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/output_capturing.py", line 362, in wrapper
+    outputs = func(self, *args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 382, in forward
+    hidden_states = decoder_layer(
+        hidden_states,
+    ...<5 lines>...
+        **kwargs,
+    )
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/modeling_layers.py", line 124, in forward_with_checkpointing
+    return forward(self, *args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/utils/deprecation.py", line 178, in wrapped_func
+    return func(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 290, in forward
+    hidden_states = self.mlp(hidden_states)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1787, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py", line 1798, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/dwbarber/MQP/BarberBerkofLeWeberMQP/LLM/.venv/lib/python3.14/site-packages/transformers/models/qwen2/modeling_qwen2.py", line 47, in forward
+    down_proj = self.down_proj(self.act_fn(self.gate_proj(x)) * self.up_proj(x))
+                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~
+torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 9.56 GiB. GPU 0 has a total capacity of 44.39 GiB of which 9.12 GiB is free. Including non-PyTorch memory, this process has 35.26 GiB memory in use. Of the allocated memory 34.53 GiB is allocated by PyTorch, and 240.47 MiB is reserved by PyTorch but unallocated. expandable_segments is enabled. If instead the process is running out of virtual address space (VSZ), expandable segments may be over-reserving VA (each segment reserves ~9/8 of device memory, times the number of streams); reduce it via PYTORCH_CUDA_ALLOC_CONF expandable_segments_reserve / expandable_segments_reserve_by_class.

@@ -1,0 +1,39 @@
+```verilog
+initial begin
+
+    $display("=======================================================");
+    $display("        CHI TESTBENCH START");
+    $display("=======================================================");
+
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("        FAIL");
+    $display("       
