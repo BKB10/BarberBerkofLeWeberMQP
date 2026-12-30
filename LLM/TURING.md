@@ -51,9 +51,16 @@ squeue --me
 ```
 
 The helper sorts the prompt filenames and maps one array index to each `.txt`
-file. Add or remove prompt files and resubmit to update the array size. It also
-creates `run_logs/slurm/` before submission because Slurm opens its output files
-before the batch script starts.
+file. Add or remove prompt files and resubmit to update the array size. Each
+submission gets its own run ID, and the helper creates its log directory before
+submission because Slurm opens its output files before the batch script starts.
+
+The helper archives the previous run under `history/` when a new array is
+submitted. It keeps the three newest archived runs plus the current run (four
+total). The current run directory is the only run under `run_logs/`; it contains
+the responses, Python logs, and Slurm logs. The helper refuses to rotate logs
+while the previous Slurm array is still active. The first submission using this
+layout moves any existing legacy `run_logs/` contents into `history/`.
 
 The script requests one GPU with at least 48 GB VRAM, 8 CPU cores, 64 GB host
 memory, and 12 hours on the `short` partition. Turing's documented GPU VRAM
@@ -63,13 +70,14 @@ requested VRAM or host memory if the job is killed for memory pressure. Do not
 request extra GPUs unless you intentionally want `device_map="auto"` to spread
 the model across them.
 
-Files are grouped by prompt and run ID:
+Files for the current run are grouped by run ID and prompt:
 
-- Responses: `model_outputs/<prompt-stem>/<job-id>_<array-index>/response.txt`
-- Python stdout/stderr: `run_logs/prompts/<prompt-stem>/<job-id>_<array-index>.out`
+- Responses: `run_logs/<run-id>/results/<prompt-stem>/<job-id>_<array-index>/response.txt`
+- Python stdout/stderr: `run_logs/<run-id>/prompts/<prompt-stem>/<job-id>_<array-index>.out`
   and `.err`
-- Slurm stdout/stderr: `run_logs/slurm/veriprefer-<array-job-id>_<array-index>.out`
+- Slurm stdout/stderr: `run_logs/<run-id>/slurm-<array-job-id>_<array-index>.out`
   and `.err`
+- Archived runs: `history/<run-id>/` (the same directory structure as `run_logs/<run-id>/`)
 
 The Slurm log includes the array index and prompt filename. Failed Python runs
 retain their error log in the prompt-specific directory. If running on Turing's

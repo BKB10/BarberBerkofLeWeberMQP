@@ -7,8 +7,8 @@
 #SBATCH --mem=64G
 #SBATCH --gres=gpu:1,gpumem:48G
 #SBATCH --time=0-12:00:00
-#SBATCH --output=run_logs/slurm/veriprefer-%A_%a.out
-#SBATCH --error=run_logs/slurm/veriprefer-%A_%a.err
+#SBATCH --output=run_logs/slurm-%A_%a.out
+#SBATCH --error=run_logs/slurm-%A_%a.err
 
 set -euo pipefail
 
@@ -47,9 +47,16 @@ fi
 
 PROMPT_NAME="${PROMPT_FILES[$PROMPT_INDEX]}"
 PROMPT_STEM="${PROMPT_NAME%.txt}"
-RUN_ID="${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-manual}}_${PROMPT_INDEX}"
-RESULT_DIR="$LLM_DIR/model_outputs/$PROMPT_STEM/$RUN_ID"
-PROMPT_LOG_DIR="$LLM_DIR/run_logs/prompts/$PROMPT_STEM"
+RUN_ID="${VERIPREFER_RUN_ID:-${SLURM_ARRAY_JOB_ID:-manual}}"
+if [[ ! "$RUN_ID" =~ ^[[:alnum:]_-]+$ ]]; then
+    echo "Invalid run ID: $RUN_ID" >&2
+    exit 1
+fi
+
+RUN_DIR="$LLM_DIR/run_logs/$RUN_ID"
+TASK_ID="${SLURM_ARRAY_JOB_ID:-${SLURM_JOB_ID:-manual}}_${PROMPT_INDEX}"
+RESULT_DIR="$RUN_DIR/results/$PROMPT_STEM/$TASK_ID"
+PROMPT_LOG_DIR="$RUN_DIR/prompts/$PROMPT_STEM"
 mkdir -p "$RESULT_DIR" "$PROMPT_LOG_DIR"
 
 echo "Array task $PROMPT_INDEX is running prompt: $PROMPT_NAME"
@@ -77,12 +84,12 @@ fi
 if "$VENV_PYTHON" "$LLM_DIR/run_VeriPrefer.py" \
     --prompt "$PROMPT_NAME" \
     --output-dir "$RESULT_DIR" \
-    > "$PROMPT_LOG_DIR/$RUN_ID.out" \
-    2> "$PROMPT_LOG_DIR/$RUN_ID.err"; then
+    > "$PROMPT_LOG_DIR/$TASK_ID.out" \
+    2> "$PROMPT_LOG_DIR/$TASK_ID.err"; then
     echo "Response: $RESULT_DIR/response.txt"
-    echo "Prompt logs: $PROMPT_LOG_DIR/$RUN_ID.out and $PROMPT_LOG_DIR/$RUN_ID.err"
+    echo "Prompt logs: $PROMPT_LOG_DIR/$TASK_ID.out and $PROMPT_LOG_DIR/$TASK_ID.err"
 else
     status=$?
-    echo "Prompt job failed with exit status $status; see $PROMPT_LOG_DIR/$RUN_ID.err" >&2
+    echo "Prompt job failed with exit status $status; see $PROMPT_LOG_DIR/$TASK_ID.err" >&2
     exit "$status"
 fi
