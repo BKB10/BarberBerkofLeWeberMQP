@@ -42,9 +42,15 @@ insecure until VERICA passes.
 
 ## Prompt construction
 
-[`../run_VeriPrefer.py`](../run_VeriPrefer.py) recursively discovers all files
-in this directory and includes their complete contents in the prompt. The
-flattened GHPC netlist is passed in full, with all 1600 gadget instances; no
-netlist sampling or context-token cutoff is applied. The script prints the
-resulting input token count. The model may reject or run out of memory on a
-prompt that exceeds its supported context or available hardware memory.
+[`../run_VeriPrefer.py`](../run_VeriPrefer.py) uses an explicit allowlist for
+each prompt in `../prompts/`. Prompts 01–05 use the unmasked source and its
+functional reference testbench. Prompt 06 uses only public top/gadget port
+declarations, latency/randomness metadata, the security contract, and relevant
+testbenches; it does not include either flattened netlist. Prompt 07 uses the
+source, reference testbench, security contract, and baseline GHPC reports, while
+requiring current-candidate Vivado feedback to be supplied in the template.
+
+The GHPC-specific `chi_prompt.txt`, full flattened netlist, and unrelated
+gadget implementations remain available in this context corpus but are not
+automatically sent with every task. The runner checks the tokenized task against
+the model's 32,768-token context window before loading model weights.

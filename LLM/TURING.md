@@ -1,9 +1,11 @@
 # Running VeriPrefer on WPI Turing
 
-`run_VeriPrefer.py` loads `LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B` in 4-bit NF4 mode
-and reads the existing `LLM/context/` tree. The Turing submission helper creates
-one Slurm array task per `.txt` file directly under `LLM/prompts/`. Each task
-loads the model and generates a response for only its assigned prompt.
+`run_VeriPrefer.py` loads `LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B` in 4-bit NF4 mode.
+It assembles only the source and reference files selected for that prompt; it
+does not recursively include the whole `LLM/context/` tree. The Turing submission
+helper creates one Slurm array task per `.txt` file directly under
+`LLM/prompts/`. Each task loads the model and generates a response for only its
+assigned prompt.
 
 ## One-time environment setup
 
@@ -37,9 +39,29 @@ on Turing using the same checkout and Python module used for the job.
 
 The batch script enables PyTorch's expandable CUDA allocator segments to reduce
 fragmentation during inference. This can help with allocator fragmentation, but
-does not increase available GPU memory; if CUDA out-of-memory persists, check
-the prompt-token count printed in the job log. The runner includes every file
-under `context/`, including the full flattened netlist.
+does not increase available GPU memory. The runner prints the selected-context token count and prompt-specific output
+budget, and rejects inputs whose combined input and output budget exceeds the
+model's 32,768-token window, before loading model weights. Empty responses and
+responses that hit their generation cap are treated as failed tasks rather than
+saved as successful results.
+
+The per-prompt context is intentionally narrow:
+
+- Prompts 01–05 receive `context/source/chi_pre_agema.v` in the RTL placeholder
+  and `context/tb_chi_preAGEMA.sv` as the bit-mapping/reference testbench.
+- Prompt 06 receives the security contract, extracted public port declarations
+  for the GHPC/GHPCLL full-chi tops and LUT3 gadgets, the measured variant
+  latencies/randomness widths, and the unmasked reference/gadget testbenches.
+  The large flattened netlists are not included.
+- Prompt 07 receives the source RTL, reference testbench, security contract, and
+  baseline GHPC utilization/timing reports. Those reports are historical only;
+  current-candidate metrics, critical path, and bottleneck goal must be filled
+  into the prompt template. The runner refuses to start if required placeholders
+  remain unfilled.
+
+The mapping is explicit in `run_VeriPrefer.py`. A new prompt file must be added
+to that mapping before submission; unsupported prompt files fail with an
+actionable error instead of silently receiving all context.
 
 ## Submit one job per prompt
 
@@ -64,11 +86,11 @@ layout moves any existing legacy `run_logs/` contents into `history/`.
 
 The script requests one GPU with at least 48 GB VRAM, 8 CPU cores, 64 GB host
 memory, and 12 hours on the `short` partition. Turing's documented GPU VRAM
-includes 48 GB L40S and larger GPUs. The model is quantized to 4-bit, but the
-full `context/` prompt and generation cache also consume memory. Increase the
-requested VRAM or host memory if the job is killed for memory pressure. Do not
-request extra GPUs unless you intentionally want `device_map="auto"` to spread
-the model across them.
+includes 48 GB L40S and larger GPUs. The model is quantized to 4-bit, and the
+selected context plus generation cache also consume memory. If CUDA out-of-memory
+persists after confirming the token count is below the context limit, increase
+the requested VRAM or reduce the prompt context. Do not request extra GPUs unless
+you intentionally want `device_map="auto"` to spread the model across them.
 
 Files for the current run are grouped by run ID and prompt:
 

@@ -88,7 +88,7 @@ Install the local environment with:
 cd LLM
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-python3 run_VeriPrefer.py
+python3 run_VeriPrefer.py --prompt 01_rtl_generate_hygiene.txt
 ```
 
 For WPI Turing, follow `LLM/TURING.md`; it requires a Turing-created
@@ -96,12 +96,36 @@ For WPI Turing, follow `LLM/TURING.md`; it requires a Turing-created
 
 ```bash
 cd LLM
-sbatch run_VeriPrefer_turing.sbatch
+./submit_VeriPrefer_turing.sh
 ```
 
-The runner loads `LLM-EDA/VeriPrefer-Qwen2.5-14B` in 4-bit NF4 mode, includes
-every file under `LLM/context/` in a priority-ordered prompt, and writes one
-output per prompt under `LLM/model_outputs/`.
+The runner loads `LLM-EDA/VeriPrefer-Qwen2.5-Coder-7B` in 4-bit NF4 mode and
+uses an explicit, task-specific context allowlist. It validates the combined
+input and output token budget before loading model weights. Direct runs write to
+`LLM/model_outputs/`; the Turing array workflow groups responses and logs under
+`LLM/run_logs/`. See `LLM/TURING.md` for current paths and retention policy.
+
+## Issue and resolution log
+
+Maintain a chronological, evidence-based `ISSUE_LOG.md` at the repository root
+for problems the user encounters and their resolutions. Add an entry whenever
+investigating a reported issue or a meaningful build, simulation, synthesis, or
+LLM-run failure; record unresolved issues too, rather than silently omitting
+them. Keep entries detailed enough to support later paper writing.
+
+Each entry should include the date (and time zone when known), affected design
+area and artifacts, run/job/tool identifiers and environment when available,
+observed symptoms and evidence, root cause separated from hypotheses, the
+solution and files changed, validation actually performed, remaining
+limitations, and a concise technical takeaway. Link exact reports, logs,
+commits, or source paths where possible. Update an existing entry with later
+validation or follow-up without erasing its original history. Never describe a
+proposed or unverified change as a confirmed resolution, and distinguish
+functional results from masking-security or performance claims.
+
+Do not record credentials, secrets, or unrelated personal information. Avoid
+logging routine work that did not involve an issue; capture failures, blockers,
+and meaningful fixes with enough context to reproduce or understand them.
 
 ## Architecture
 
@@ -118,7 +142,7 @@ output per prompt under `LLM/model_outputs/`.
   implementation and testbench.
 - `LLM/context/` is the prompt corpus for VeriPrefer: source, masked netlist,
   gadget modules, testbenches, baseline reports, and the security contract.
-- `prompts/` contains standalone RTL-generation task templates.
+- `LLM/prompts/` contains standalone RTL-generation task templates.
 - `SimpleChi.py` is a NumPy fixed-vector reference, but it is separate from
   the HDL golden models.
 
